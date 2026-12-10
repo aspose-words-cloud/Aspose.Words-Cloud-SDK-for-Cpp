@@ -58,6 +58,7 @@
 #include "./aspose_words_cloud/models/comments_response.h"
 #include "./aspose_words_cloud/models/comment_update.h"
 #include "./aspose_words_cloud/models/compare_data.h"
+#include "./aspose_words_cloud/models/compare_document_response.h"
 #include "./aspose_words_cloud/models/compare_options.h"
 #include "./aspose_words_cloud/models/compress_options.h"
 #include "./aspose_words_cloud/models/compress_response.h"

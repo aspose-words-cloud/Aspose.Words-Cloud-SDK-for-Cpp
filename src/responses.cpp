@@ -503,20 +503,20 @@ namespace aspose::words::cloud::responses {
     /*
      * CompareDocument request implementation
      */
-    std::shared_ptr< aspose::words::cloud::models::DocumentResponse > CompareDocumentResponse::getModel() const
+    std::shared_ptr< aspose::words::cloud::models::CompareDocumentResponse > CompareDocumentResponse::getModel() const
     {
         return m_Model;
     }
 
     void CompareDocumentResponse::deserialize(const std::string& contentType, const std::string_view& response)
     {
-        m_Model = createModelInstance< aspose::words::cloud::models::DocumentResponse >(L"DocumentResponse, _", response);
+        m_Model = createModelInstance< aspose::words::cloud::models::CompareDocumentResponse >(L"CompareDocumentResponse, _", response);
     }
 
     /*
      * CompareDocumentOnline request implementation
      */
-    std::shared_ptr< aspose::words::cloud::models::DocumentResponse > CompareDocumentOnlineResponse::getModel() const
+    std::shared_ptr< aspose::words::cloud::models::CompareDocumentResponse > CompareDocumentOnlineResponse::getModel() const
     {
         return m_Model;
     }
@@ -533,7 +533,7 @@ namespace aspose::words::cloud::responses {
         if (parts.find("Model") != parts.end()) {
             const auto& part = parts.at("Model");
             auto json = ::nlohmann::json::parse(std::get<2>(part));
-            m_Model = createModelInstance< aspose::words::cloud::models::DocumentResponse >(L"DocumentResponse, _", std::get<2>(part));
+            m_Model = createModelInstance< aspose::words::cloud::models::CompareDocumentResponse >(L"CompareDocumentResponse, _", std::get<2>(part));
         }
         if (parts.find("Document") != parts.end()) {
             const auto& part = parts.at("Document");

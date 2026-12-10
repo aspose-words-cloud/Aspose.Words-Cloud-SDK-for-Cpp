@@ -139,7 +139,7 @@ namespace aspose::words::cloud::api {
         return response->getModel();
     }
 
-    std::shared_ptr< aspose::words::cloud::models::DocumentResponse > WordsApi::compareDocument(std::shared_ptr<aspose::words::cloud::requests::CompareDocumentRequest> request)
+    std::shared_ptr< aspose::words::cloud::models::CompareDocumentResponse > WordsApi::compareDocument(std::shared_ptr<aspose::words::cloud::requests::CompareDocumentRequest> request)
     {
         auto response = std::make_shared< aspose::words::cloud::responses::CompareDocumentResponse >();
         m_ApiClient->call(request->createHttpRequest(m_ApiClient.get()), *response);

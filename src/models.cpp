@@ -56,6 +56,7 @@ namespace aspose::words::cloud::models {
         { L"CommentsResponse, _", [] () { return dynamic_cast< ModelBase* >(new CommentsResponse()); }},
         { L"CommentUpdate, _", [] () { return dynamic_cast< ModelBase* >(new CommentUpdate()); }},
         { L"CompareData, _", [] () { return dynamic_cast< ModelBase* >(new CompareData()); }},
+        { L"CompareDocumentResponse, _", [] () { return dynamic_cast< ModelBase* >(new CompareDocumentResponse()); }},
         { L"CompareOptions, _", [] () { return dynamic_cast< ModelBase* >(new CompareOptions()); }},
         { L"CompressOptions, _", [] () { return dynamic_cast< ModelBase* >(new CompressOptions()); }},
         { L"CompressResponse, _", [] () { return dynamic_cast< ModelBase* >(new CompressResponse()); }},
@@ -2734,6 +2735,55 @@ namespace aspose::words::cloud::models {
     void CompareData::setResultDocumentFormat(std::shared_ptr< std::wstring > value)
     {
         this->m_ResultDocumentFormat = value;
+    }
+
+
+
+    /*
+     * CompareDocumentResponse implementation
+     */
+    void CompareDocumentResponse::toJson(void* jsonIfc) const
+    {
+        DocumentResponse::toJson(jsonIfc);
+        ::nlohmann::json& json = *((::nlohmann::json*)jsonIfc);
+        if (this->m_RevisionsCount) {
+            json["RevisionsCount"] = *(this->m_RevisionsCount);
+        }
+    }
+
+    void CompareDocumentResponse::fromJson(const void* jsonIfc)
+    {
+        DocumentResponse::fromJson(jsonIfc);
+        ::nlohmann::json& json = *((::nlohmann::json*)jsonIfc);
+        if (json.contains("RevisionsCount") && !json["RevisionsCount"].is_null()) {
+            this->m_RevisionsCount = std::make_shared< int32_t >(
+                json["RevisionsCount"].get< int32_t >()
+            );
+        }
+    }
+
+    void CompareDocumentResponse::getFileReferences(std::vector< FileReference* >& result)
+    {
+    }
+
+    void CompareDocumentResponse::validate()
+    {
+        DocumentResponse::validate();
+        if (this->m_RevisionsCount == nullptr)
+        {
+            throw aspose::words::cloud::ApiException(400, L"Property RevisionsCount in CompareDocumentResponse is required.");
+        }
+
+    }
+
+    std::shared_ptr< int32_t > CompareDocumentResponse::getRevisionsCount() const
+    {
+        return this->m_RevisionsCount;
+    }
+
+    void CompareDocumentResponse::setRevisionsCount(std::shared_ptr< int32_t > value)
+    {
+        this->m_RevisionsCount = value;
     }
 
 
