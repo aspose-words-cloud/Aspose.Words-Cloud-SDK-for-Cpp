@@ -27805,6 +27805,7 @@ namespace aspose::words::cloud::models {
         if (value == aspose::words::cloud::models::SvgSaveOptionsData::TextOutputMode::USE_SVG_FONTS) return "UseSvgFonts";
         if (value == aspose::words::cloud::models::SvgSaveOptionsData::TextOutputMode::USE_TARGET_MACHINE_FONTS) return "UseTargetMachineFonts";
         if (value == aspose::words::cloud::models::SvgSaveOptionsData::TextOutputMode::USE_PLACED_GLYPHS) return "UsePlacedGlyphs";
+        if (value == aspose::words::cloud::models::SvgSaveOptionsData::TextOutputMode::USE_WEB_FONTS) return "UseWebFonts";
         throw aspose::words::cloud::ApiException(400, L"Invalid enum value");
     }
 
@@ -27813,6 +27814,7 @@ namespace aspose::words::cloud::models {
         if (value == "UseSvgFonts") return aspose::words::cloud::models::SvgSaveOptionsData::TextOutputMode::USE_SVG_FONTS;
         if (value == "UseTargetMachineFonts") return aspose::words::cloud::models::SvgSaveOptionsData::TextOutputMode::USE_TARGET_MACHINE_FONTS;
         if (value == "UsePlacedGlyphs") return aspose::words::cloud::models::SvgSaveOptionsData::TextOutputMode::USE_PLACED_GLYPHS;
+        if (value == "UseWebFonts") return aspose::words::cloud::models::SvgSaveOptionsData::TextOutputMode::USE_WEB_FONTS;
         throw aspose::words::cloud::ApiException(400, L"Invalid enum value");
     }
     void SvgSaveOptionsData::toJson(void* jsonIfc) const
