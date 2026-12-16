@@ -25,17 +25,17 @@
 
 #pragma once
 #include "./response_model_base.h"
-#include "aspose_words_cloud/models/document_response.h"
+#include "aspose_words_cloud/models/compare_document_response.h"
 
 namespace aspose::words::cloud::responses {
     class CompareDocumentResponse : public ResponseModelBase {
     public: 
         ASPOSE_WORDS_CLOUD_EXPORT virtual ~CompareDocumentResponse() = default;
 
-        ASPOSE_WORDS_CLOUD_EXPORT std::shared_ptr< aspose::words::cloud::models::DocumentResponse > getModel() const;
+        ASPOSE_WORDS_CLOUD_EXPORT std::shared_ptr< aspose::words::cloud::models::CompareDocumentResponse > getModel() const;
 
         ASPOSE_WORDS_CLOUD_EXPORT virtual void deserialize(const std::string& contentType, const std::string_view& response) override;
     private:
-        std::shared_ptr< aspose::words::cloud::models::DocumentResponse > m_Model;
+        std::shared_ptr< aspose::words::cloud::models::CompareDocumentResponse > m_Model;
     };
 }

@@ -56,6 +56,7 @@ namespace aspose::words::cloud::models {
         { L"CommentsResponse, _", [] () { return dynamic_cast< ModelBase* >(new CommentsResponse()); }},
         { L"CommentUpdate, _", [] () { return dynamic_cast< ModelBase* >(new CommentUpdate()); }},
         { L"CompareData, _", [] () { return dynamic_cast< ModelBase* >(new CompareData()); }},
+        { L"CompareDocumentResponse, _", [] () { return dynamic_cast< ModelBase* >(new CompareDocumentResponse()); }},
         { L"CompareOptions, _", [] () { return dynamic_cast< ModelBase* >(new CompareOptions()); }},
         { L"CompressOptions, _", [] () { return dynamic_cast< ModelBase* >(new CompressOptions()); }},
         { L"CompressResponse, _", [] () { return dynamic_cast< ModelBase* >(new CompressResponse()); }},
@@ -90,6 +91,7 @@ namespace aspose::words::cloud::models {
         { L"DrawingObject, _", [] () { return dynamic_cast< ModelBase* >(new DrawingObject()); }},
         { L"DrawingObjectCollection, _", [] () { return dynamic_cast< ModelBase* >(new DrawingObjectCollection()); }},
         { L"DrawingObjectInsert, _", [] () { return dynamic_cast< ModelBase* >(new DrawingObjectInsert()); }},
+        { L"DrawingObjectInsertData, _", [] () { return dynamic_cast< ModelBase* >(new DrawingObjectInsertData()); }},
         { L"DrawingObjectLink, _", [] () { return dynamic_cast< ModelBase* >(new DrawingObjectLink()); }},
         { L"DrawingObjectResponse, _", [] () { return dynamic_cast< ModelBase* >(new DrawingObjectResponse()); }},
         { L"DrawingObjectsResponse, _", [] () { return dynamic_cast< ModelBase* >(new DrawingObjectsResponse()); }},
@@ -2733,6 +2735,55 @@ namespace aspose::words::cloud::models {
     void CompareData::setResultDocumentFormat(std::shared_ptr< std::wstring > value)
     {
         this->m_ResultDocumentFormat = value;
+    }
+
+
+
+    /*
+     * CompareDocumentResponse implementation
+     */
+    void CompareDocumentResponse::toJson(void* jsonIfc) const
+    {
+        DocumentResponse::toJson(jsonIfc);
+        ::nlohmann::json& json = *((::nlohmann::json*)jsonIfc);
+        if (this->m_RevisionsCount) {
+            json["RevisionsCount"] = *(this->m_RevisionsCount);
+        }
+    }
+
+    void CompareDocumentResponse::fromJson(const void* jsonIfc)
+    {
+        DocumentResponse::fromJson(jsonIfc);
+        ::nlohmann::json& json = *((::nlohmann::json*)jsonIfc);
+        if (json.contains("RevisionsCount") && !json["RevisionsCount"].is_null()) {
+            this->m_RevisionsCount = std::make_shared< int32_t >(
+                json["RevisionsCount"].get< int32_t >()
+            );
+        }
+    }
+
+    void CompareDocumentResponse::getFileReferences(std::vector< FileReference* >& result)
+    {
+    }
+
+    void CompareDocumentResponse::validate()
+    {
+        DocumentResponse::validate();
+        if (this->m_RevisionsCount == nullptr)
+        {
+            throw aspose::words::cloud::ApiException(400, L"Property RevisionsCount in CompareDocumentResponse is required.");
+        }
+
+    }
+
+    std::shared_ptr< int32_t > CompareDocumentResponse::getRevisionsCount() const
+    {
+        return this->m_RevisionsCount;
+    }
+
+    void CompareDocumentResponse::setRevisionsCount(std::shared_ptr< int32_t > value)
+    {
+        this->m_RevisionsCount = value;
     }
 
 
@@ -5751,6 +5802,67 @@ namespace aspose::words::cloud::models {
     void DrawingObjectInsert::setAspectRatioLocked(std::shared_ptr< bool > value)
     {
         this->m_AspectRatioLocked = value;
+    }
+
+
+
+    /*
+     * DrawingObjectInsertData implementation
+     */
+    void DrawingObjectInsertData::toJson(void* jsonIfc) const
+    {
+        DrawingObjectInsert::toJson(jsonIfc);
+        ::nlohmann::json& json = *((::nlohmann::json*)jsonIfc);
+        if (this->m_ImageReference) {
+            this->m_ImageReference->toJson(&json["ImageReference"]);
+        }
+    }
+
+    void DrawingObjectInsertData::fromJson(const void* jsonIfc)
+    {
+        DrawingObjectInsert::fromJson(jsonIfc);
+        ::nlohmann::json& json = *((::nlohmann::json*)jsonIfc);
+        if (json.contains("ImageReference") && !json["ImageReference"].is_null()) {
+            this->m_ImageReference = createModelInstance< aspose::words::cloud::models::FileReference >(L"FileReference, _", json["ImageReference"]);
+        }
+    }
+
+    void DrawingObjectInsertData::getFileReferences(std::vector< FileReference* >& result)
+    {
+        DrawingObjectInsert::getFileReferences(result);
+        if (getImageReference() != nullptr)
+        {
+            getImageReference()->getFileReferences(result);
+        }
+
+    }
+
+    void DrawingObjectInsertData::validate()
+    {
+        DrawingObjectInsert::validate();
+        if (this->m_ImageReference == nullptr)
+        {
+            throw aspose::words::cloud::ApiException(400, L"Property ImageReference in DrawingObjectInsertData is required.");
+        }
+
+        this->m_ImageReference->validate();
+
+
+        if (this->m_ImageReference != nullptr)
+        {
+            this->m_ImageReference->validate();
+        }
+
+    }
+
+    std::shared_ptr< aspose::words::cloud::models::FileReference > DrawingObjectInsertData::getImageReference() const
+    {
+        return this->m_ImageReference;
+    }
+
+    void DrawingObjectInsertData::setImageReference(std::shared_ptr< aspose::words::cloud::models::FileReference > value)
+    {
+        this->m_ImageReference = value;
     }
 
 
@@ -27693,6 +27805,7 @@ namespace aspose::words::cloud::models {
         if (value == aspose::words::cloud::models::SvgSaveOptionsData::TextOutputMode::USE_SVG_FONTS) return "UseSvgFonts";
         if (value == aspose::words::cloud::models::SvgSaveOptionsData::TextOutputMode::USE_TARGET_MACHINE_FONTS) return "UseTargetMachineFonts";
         if (value == aspose::words::cloud::models::SvgSaveOptionsData::TextOutputMode::USE_PLACED_GLYPHS) return "UsePlacedGlyphs";
+        if (value == aspose::words::cloud::models::SvgSaveOptionsData::TextOutputMode::USE_WEB_FONTS) return "UseWebFonts";
         throw aspose::words::cloud::ApiException(400, L"Invalid enum value");
     }
 
@@ -27701,6 +27814,7 @@ namespace aspose::words::cloud::models {
         if (value == "UseSvgFonts") return aspose::words::cloud::models::SvgSaveOptionsData::TextOutputMode::USE_SVG_FONTS;
         if (value == "UseTargetMachineFonts") return aspose::words::cloud::models::SvgSaveOptionsData::TextOutputMode::USE_TARGET_MACHINE_FONTS;
         if (value == "UsePlacedGlyphs") return aspose::words::cloud::models::SvgSaveOptionsData::TextOutputMode::USE_PLACED_GLYPHS;
+        if (value == "UseWebFonts") return aspose::words::cloud::models::SvgSaveOptionsData::TextOutputMode::USE_WEB_FONTS;
         throw aspose::words::cloud::ApiException(400, L"Invalid enum value");
     }
     void SvgSaveOptionsData::toJson(void* jsonIfc) const

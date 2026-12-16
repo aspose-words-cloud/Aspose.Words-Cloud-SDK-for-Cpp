@@ -12,24 +12,9 @@ set -e
 
 export CC=gcc 
 export CXX=g++
-mkdir -p ./build/artifacts
 cmake -DCMAKE_BUILD_TYPE=Debug -S . -B ./build
 cmake --build ./build --config Debug --target aspose_words_cloud_sdk -- VERBOSE=1
 cmake --build ./build --config Debug --target aspose_words_cloud_test -- VERBOSE=1
-mkdir -p ./build/artifacts/bin/Debug
-cp -v ./build/aspose_words_cloud_sdk/libaspose_words_cloud_sdk.so ./build/artifacts/bin/Debug/aspose_words_cloud_sdk.so
-cp -v ./build/bin/aspose_words_cloud_test ./build/artifacts/bin/Debug/aspose_words_cloud_test
-
-cmake --build ./build --config Release --target aspose_words_cloud_test -- VERBOSE=1
-cmake --build ./build --config Release --target aspose_words_cloud_sdk -- VERBOSE=1
-mkdir -p ./build/artifacts/bin/Release
-cp -v ./build/aspose_words_cloud_sdk/libaspose_words_cloud_sdk.so ./build/artifacts/bin/Release/aspose_words_cloud_sdk.so
-cp -v ./build/bin/aspose_words_cloud_test ./build/artifacts/bin/Release/aspose_words_cloud_test
-
-cp -v -R ./include ./build/artifacts/include
-cd ./build/artifacts
-zip -r /out/linux-x64.zip ./*
-cd ./../..
 
 # Generate credentials
 echo "{

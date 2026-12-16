@@ -41,7 +41,8 @@ namespace aspose::words::cloud::models {
         { 
             USE_SVG_FONTS,
             USE_TARGET_MACHINE_FONTS,
-            USE_PLACED_GLYPHS
+            USE_PLACED_GLYPHS,
+            USE_WEB_FONTS
         };
 
 
