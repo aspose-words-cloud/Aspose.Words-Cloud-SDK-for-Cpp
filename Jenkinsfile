@@ -37,8 +37,8 @@ node('sdk-linux') {
         if (needToBuild) {
             stage('build') {
                 withCredentials([usernamePassword(credentialsId: 'k8s-registry', usernameVariable: 'dockerrigistry_login', passwordVariable: 'dockerregistry_password')]) {
-                    sh 'docker login -u "${dockerrigistry_login}" -p "${dockerregistry_password}" docker.registry.svc.k8s.dynabic.com'
-                    sh (script: "docker pull ${buildCacheImage}/linux:latest || true")
+                    sh 'echo "${dockerregistry_password}" | docker login -u "${dockerrigistry_login}" --password-stdin docker.registry.svc.k8s.dynabic.com'
+                    sh (script: "docker pull -q ${buildCacheImage}/linux:latest || true")
                     sh (script: "docker build --cache-from=${buildCacheImage}/linux:latest -t ${buildCacheImage}/linux:latest -t aspose-words-cloud-cpp-tests:linux - < Dockerfile.linux")
                     sh (script: "docker push ${buildCacheImage}/linux:latest")
                 }
